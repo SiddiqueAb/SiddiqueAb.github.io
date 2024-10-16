@@ -12,6 +12,7 @@
 
     <link rel="stylesheet" href="css/sidebars.css">
     <link href="plugins/bootstrap-5.3.3-dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="fonts/fontawesome-free-6.6.0-web/css/all.min.css">
 
     <style>
         .bd-placeholder-img {
@@ -37,7 +38,7 @@
 
         .b-example-vr {
             flex-shrink: 0;
-            width: 1.5rem;
+            width: 1rem;
             height: 100vh;
         }
 
@@ -198,7 +199,7 @@
     </svg>
 
     <main class="d-flex flex-nowrap">
-        
+
 
         <div class="d-flex flex-column flex-shrink-0 p-3 bg-body-tertiary" style="width: 280px;">
             <a href="/"
@@ -211,36 +212,36 @@
             </a>
             <hr>
             <ul class="nav nav-pills flex-column mb-auto">
-                <li class="nav-item">
+                <!-- <li class="nav-item">
                     <a href="#" class="nav-link active" aria-current="page">
                         <svg class="bi pe-none me-2" width="16" height="16">
                             <use xlink:href="#home" /></svg>
                         Home
                     </a>
-                </li>
+                </li> -->
                 <li>
-                    <a href="#" class="nav-link link-body-emphasis">
+                    <a href="index.html" class="nav-link active">
                         <svg class="bi pe-none me-2" width="16" height="16">
                             <use xlink:href="#speedometer2" /></svg>
                         Dashboard
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="nav-link link-body-emphasis">
+                    <a href="orders.html" class="nav-link link-body-emphasis">
                         <svg class="bi pe-none me-2" width="16" height="16">
                             <use xlink:href="#table" /></svg>
                         Orders
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="nav-link link-body-emphasis">
+                    <a href="products.html" class="nav-link link-body-emphasis">
                         <svg class="bi pe-none me-2" width="16" height="16">
                             <use xlink:href="#grid" /></svg>
                         Products
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="nav-link link-body-emphasis">
+                    <a href="customers.html" class="nav-link link-body-emphasis">
                         <svg class="bi pe-none me-2" width="16" height="16">
                             <use xlink:href="#people-circle" /></svg>
                         Customers
@@ -264,17 +265,80 @@
                     <li><a class="dropdown-item" href="#">Sign out</a></li>
                 </ul>
             </div>
-        </div>      
+        </div>
 
         <div class="b-example-divider b-example-vr"></div>
 
-        
+        <!-- ALl Content goes here  -->
+        <div class="content container mt-4">
 
+            <h2>Dashboard</h2>
+            <hr>
 
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-head">
+                            <h5>Bar chart</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="myChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-head">
+                            <h5>Pie chart</h5> 
+                        </div>
+                        <div class="card-body">
+                            <canvas id="myChart_pie"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
     </main>
+    <!-- Modal -->
+
     <script src="plugins/bootstrap-5.3.3-dist/js/bootstrap.bundle.js"></script>
     <script src="js/sidebars.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const xValues = ["Italy", "France", "Spain", "USA", "Argentina"];
+        const yValues = [55, 49, 44, 24, 15];
+        const barColors = ["red", "green", "blue", "orange", "brown"];
+
+        new Chart("myChart", {
+            type: "bar",
+            data: {
+                labels: xValues,
+                datasets: [{
+                    backgroundColor: barColors,
+                    data: yValues
+                }]
+            },
+            options: {
+                
+            }
+        });
+
+        new Chart("myChart_pie", {
+            type: "pie",
+            data: {
+                labels: xValues,
+                datasets: [{
+                    backgroundColor: barColors,
+                    data: yValues
+                }]
+            },
+            options: {
+                
+            }
+        });
+    </script>
 </body>
 
 </html>
