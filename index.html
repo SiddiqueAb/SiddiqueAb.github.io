@@ -1,22 +1,4 @@
 <!DOCTYPE html>
-<!--
-
-  ██████╗ ██████╗  ██╗    ███████╗██╗██████╗ ██████╗ ██╗ ██████╗ ██╗   ██╗███████╗
- ██╔══██╗██╔══██╗ ██║    ██╔════╝██║██╔══██╗██╔══██╗██║██╔═══██╗██║   ██║██╔════╝
- ███████║██████╔╝ ██║    ███████╗██║██║  ██║██║  ██║██║██║   ██║██║   ██║█████╗
- ██╔══██║██╔══██╗ ╚═╝    ╚════██║██║██║  ██║██║  ██║██║██║▄▄ ██║██║   ██║██╔══╝
- ██║  ██║██████╔╝  ██╗   ███████║██║██████╔╝██████╔╝██║╚██████╔╝╚██████╔╝███████╗
- ╚═╝  ╚═╝╚═════╝   ╚═╝   ╚══════╝╚═╝╚═════╝ ╚═════╝ ╚═╝ ╚══▀▀═╝  ╚═════╝ ╚══════╝
-
-  Hey, curious developer! 👋
-  Nice to see you digging into the source.
-  This portfolio was hand-crafted with ❤️ by AB Siddique.
-  If you are interested to hire or collaborate:
-  📧  absiddiquehc@gmail.com
-  🔗  https://linkedin.com/in/ab-siddique
-  🐙  https://github.com/SiddiqueAb
-
--->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -60,699 +42,461 @@
     </script>
     <title>MD Abubakar Siddique - Full Stack Web Developer</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230d1117'/><text x='50' y='68' font-family='sans-serif' font-weight='bold' font-size='40' text-anchor='middle' fill='%233fb950'>AB</text></svg>">
-    
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --ink: #1c2430;
+            --muted: #566071;
+            --line: #dce0e6;
+            --link: #1a56b0;
+            --link-dark: #13418a;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Arial', 'Helvetica', sans-serif;
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+            font-size: 1rem;
             line-height: 1.6;
-            color: #333;
-            background-color: #f4f4f4;
-            padding: 20px;
+            color: var(--ink);
+            background: #f3f4f6;
+            padding: 32px 20px;
         }
+
+        a { color: var(--link); text-underline-offset: 3px; }
+        a:hover { color: var(--link-dark); }
+        a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
 
         .container {
-            max-width: 850px;
+            max-width: 860px;
             margin: 0 auto;
-            background: #ffffff;
-            padding: 0;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            background: #fff;
+            border: 1px solid var(--line);
         }
 
-        .header {
-            background: #ffffff;
-            color: #1a2332;
-            padding: 36px 40px 30px;
-            border-bottom: 3px solid transparent;
-            border-image: linear-gradient(90deg, #16a34a, #2563eb, #7c3aed) 1;
-            position: relative;
-            overflow: hidden;
-        }
+        /* Header */
+        .header { padding: 40px 48px 0; }
 
         .header h1 {
-            font-size: 2.2rem;
-            margin-bottom: 6px;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -2px;
-            font-stretch: condensed;
-            background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 55%, #059669 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            position: relative;
-            text-shadow: none;
-            filter: drop-shadow(0 2px 6px rgba(29,78,216,0.18));
-        }
-
-        /* glowing underline accent beneath the name */
-        .header h1::after {
-            content: '';
-            display: block;
-            width: 72px;
-            height: 3px;
-            background: linear-gradient(90deg, #059669, #2563eb);
-            border-radius: 99px;
-            margin-top: 8px;
-            box-shadow: 0 0 8px rgba(5,150,105,0.4);
-        }
-
-        .header .title {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.92rem;
-            color: #065f46;
-            margin-top: 10px;
-            margin-bottom: 18px;
+            font-size: 2.125rem;
+            line-height: 1.2;
             font-weight: 700;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            position: relative;
-            background: rgba(5,150,105,0.08);
-            border: 1.5px solid rgba(5,150,105,0.4);
-            border-radius: 4px;
-            padding: 5px 14px 5px 10px;
+            letter-spacing: -0.015em;
+            text-wrap: balance;
         }
 
-        .header .title::before {
-            content: '⚡';
-            font-size: 0.85rem;
-        }
+        .role { margin-top: 6px; font-size: 1.0625rem; }
+        .location { color: var(--muted); }
 
-        .contact-info {
-            margin-top: 4px;
-            font-size: 0.875rem;
+        .contact {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px 0;
-            flex-direction: column;
-            position: relative;
+            justify-content: space-between;
+            gap: 12px 24px;
+            margin-top: 28px;
+            padding: 18px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            font-size: 0.9375rem;
         }
+        .contact dt { color: var(--muted); font-size: 0.8125rem; }
+        .contact a { text-decoration: none; }
+        .contact a:hover { text-decoration: underline; }
 
-        .contact-info p {
-            margin: 0;
-            color: #4b5563;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            line-height: 1.9;
-        }
-
-        .contact-info a {
-            color: #1d4ed8;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: color 0.2s;
-            border-bottom: 1px solid rgba(29,78,216,0.3);
-            padding-bottom: 1px;
-        }
-
-        .contact-info a:hover {
-            color: #059669;
-            border-bottom-color: #059669;
-            text-shadow: none;
-        }
-
-        /* plain text values (phone, location) */
-        .contact-info p > *:not(a) { color: #374151; font-weight: 500; }
-
-        .content {
-            padding: 40px;
-        }
-
-        .section {
-            margin-bottom: 30px;
-        }
+        /* Content */
+        .content { padding: 36px 48px 48px; }
+        .section + .section { margin-top: 44px; }
 
         .section-title {
-            font-size: 1.4rem;
-            color: #2c3e50;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 8px;
-            margin-bottom: 15px;
+            font-size: 1.375rem;
+            line-height: 1.3;
             font-weight: 700;
-            text-transform: uppercase;
+            margin-bottom: 16px;
         }
 
-        .summary {
-            text-align: justify;
-            line-height: 1.7;
-        }
+        .section p { max-width: 70ch; }
 
-        .skills-list {
+        .facts > div {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 10px;
-            list-style: none;
+            grid-template-columns: 150px 1fr;
+            gap: 16px;
+            padding: 7px 0;
         }
+        .facts dt { color: var(--muted); }
 
-        .skills-list li {
-            background: #ecf0f1;
-            padding: 8px 12px;
-            border-left: 3px solid #3498db;
+        /* Entry: title on the left, date or link on the right */
+        .entry {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            column-gap: 24px;
         }
-
-        .experience-item {
-            margin-bottom: 20px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #e0e0e0;
+        .entry + .entry { margin-top: 26px; }
+        .entry > * { grid-column: 1 / -1; }
+        .entry > h3 { grid-column: 1; font-size: 1.0625rem; line-height: 1.5; font-weight: 600; }
+        .entry > .aside {
+            grid-column: 2;
+            grid-row: 1;
+            font-size: 0.9375rem;
+            line-height: 1.7;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
         }
+        .org { color: var(--muted); }
+        .entry ul { margin: 8px 0 0 20px; }
+        .entry li { margin-bottom: 4px; max-width: 68ch; }
+        .entry li::marker { color: #98a2b1; }
 
-        .experience-item:last-child {
-            border-bottom: none;
-        }
+        .projects .entry + .entry { margin-top: 18px; }
 
-        .job-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #2c3e50;
-            margin-bottom: 3px;
-        }
+        .references { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .references h3 { font-size: 1.0625rem; font-weight: 600; }
 
-        .company {
-            font-weight: 600;
-            color: #555;
-            margin-bottom: 3px;
-        }
+        @media (max-width: 700px) {
+            body { padding: 0; }
+            .container { border: 0; }
+            .header { padding: 28px 20px 0; }
+            .content { padding: 28px 20px 40px; }
+            .header h1 { font-size: 1.75rem; }
 
-        .date {
-            color: #4a5568;
-            font-size: 0.9rem;
-            margin-bottom: 8px;
-            font-style: italic;
-        }
+            .contact { display: block; margin-top: 24px; padding: 6px 0; }
+            .contact > div { display: grid; grid-template-columns: 76px 1fr; align-items: center; }
+            .contact dt { font-size: 0.9375rem; }
+            .contact a { display: flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
 
-        .description ul {
-            margin-left: 20px;
-            margin-top: 5px;
-        }
-
-        .description li {
-            margin-bottom: 5px;
-        }
-
-        .project-item {
-            margin-bottom: 15px;
-        }
-
-        .project-title {
-            font-weight: 700;
-            color: #2c3e50;
-        }
-
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            color: #1d4ed8;
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 5px 16px;
-            border: 1.5px solid #1d4ed8;
-            border-radius: 5px;
-            background: linear-gradient(90deg, #eff6ff, #dbeafe);
-            transition: all 0.2s ease;
-            margin-top: 6px;
-            letter-spacing: 0.3px;
-        }
-
-        .project-link:hover {
-            background: #1d4ed8;
-            color: #ffffff;
-            border-color: #1d4ed8;
-            text-decoration: none;
-            box-shadow: 0 2px 10px rgba(29,78,216,0.28);
-        }
-
-        .education-item {
-            margin-bottom: 15px;
-        }
-
-        .degree {
-            font-weight: 700;
-            color: #2c3e50;
-        }
-
-        .institution {
-            color: #555;
-        }
-
-        .reference-item {
-            margin-bottom: 15px;
-            padding: 15px;
-            background: #f9f9f9;
-            border-left: 3px solid #3498db;
-        }
-
-        .reference-item h4 {
-            color: #2c3e50;
-            margin-bottom: 5px;
-        }
-
-        .reference-item p {
-            margin: 3px 0;
-            font-size: 0.9rem;
-        }
-
-        .section ul {
-            /* margin-left: 20px; */
-            line-height: 1.8;
-        }
-
-        .section ul li {
-            margin-bottom: 8px;
-        }
-
-        .certification-item, .award-item {
-            margin-bottom: 15px;
-        }
-
-        .cert-title {
-            font-weight: 700;
-            color: #2c3e50;
-        }
-
-        .cert-provider {
-            color: #555;
-            font-style: italic;
+            .facts > div { grid-template-columns: 1fr; gap: 0; }
+            .entry { grid-template-columns: 1fr; }
+            .entry > .aside { grid-column: 1; grid-row: auto; }
+            .references { grid-template-columns: 1fr; }
         }
 
         @media print {
-            body {
-                background: white;
-                padding: 0;
-            }
-            .container {
-                box-shadow: none;
-                max-width: 100%;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .content {
-                padding: 20px;
-            }
-            .header {
-                padding: 20px;
-            }
-            .header h1 {
-                font-size: 1.5rem;
-            }
-            .skills-list {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* ── Portal Buttons (Top Bar) ── */
-        .portal-bar {
-            text-align: right;
-            padding: 8px 12px;
-            white-space: nowrap;
-            display: inline;
-            float: right;
-            position: relative;
-            z-index: 10;
-        }
-        .portal-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 6px 14px;
-            border-radius: 4px;
-            font-family: 'Arial', sans-serif;
-            font-size: 0.82rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: opacity 0.2s;
-            white-space: nowrap;
-        }
-        .portal-btn:hover { opacity: 0.85; }
-        .portal-btn-cv  { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #93c5fd; margin-left: 8px; }
-        .portal-btn-pro { background: #f0fdf4; color: #15803d; border: 1.5px solid #86efac; }
-        @media (max-width: 480px) {
-            .portal-btn { font-size: 0.72rem; padding: 5px 10px; gap: 3px; }
+            body { background: #fff; padding: 0; font-size: 11pt; }
+            .container { border: 0; max-width: none; }
+            .header, .content { padding-left: 0; padding-right: 0; }
+            .entry { break-inside: avoid; }
         }
     </style>
 </head>
 <body>
-
-    <!-- ── Portal Navigation ── -->
-  
-
     <div class="container">
         <header class="header">
-              <div class="portal-bar">
-        <a href="cv.html" class="portal-btn portal-btn-cv">Résumé / CV</a>
-        <a href="pro/index.html" class="portal-btn portal-btn-pro">Visual View</a>
-    </div>
             <h1>MD Abubakar Siddique</h1>
-            <p class="title">Full Stack Developer</p>
-            <div class="contact-info">
-                <p>📧 Email:&nbsp;<a href="mailto:absiddiquehc@gmail.com">absiddiquehc@gmail.com</a></p>
-                <p>📞 Phone:&nbsp;<span>+880 1780-805503</span></p>
-                <p>📍 Location:&nbsp;<span>Rampura, Dhaka, Bangladesh</span></p>
-                <p>🔗 LinkedIn:&nbsp;<a href="https://linkedin.com/in/ab-siddique" target="_blank">linkedin.com/in/ab-siddique</a></p>
-                <p>🐙 GitHub:&nbsp;<a href="https://github.com/SiddiqueAb" target="_blank">github.com/SiddiqueAb</a></p>
-                <p>🌐 Portfolio:&nbsp;<a href="https://siddiqueab.github.io" target="_blank">siddiqueab.github.io</a></p>
-            </div>
+            <p class="role">Full stack developer working in PHP, Laravel and Vue.js</p>
+            <p class="location">Rampura, Dhaka, Bangladesh</p>
+            <dl class="contact">
+                <div><dt>Email</dt><dd><a href="mailto:absiddiquehc@gmail.com">absiddiquehc@gmail.com</a></dd></div>
+                <div><dt>Phone</dt><dd><a href="tel:+8801780805503">+880 1780-805503</a></dd></div>
+                <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/ab-siddique" target="_blank" rel="noopener">in/ab-siddique</a></dd></div>
+                <div><dt>GitHub</dt><dd><a href="https://github.com/SiddiqueAb" target="_blank" rel="noopener">SiddiqueAb</a></dd></div>
+            </dl>
         </header>
 
         <main class="content">
             <section class="section">
-                <h2 class="section-title">Professional Summary</h2>
-                <p class="summary">
-                    Results-driven Full Stack Developer with 5+ years of professional experience designing, developing, 
-                    and deploying scalable web applications. Expert in PHP, Laravel, CodeIgniter, Vue.js, and MySQL with 
-                    proven expertise in REST API development, database optimization, and third-party integrations. 
-                    Successfully delivered solutions for healthcare, education, and e-commerce sectors. Strong analytical 
-                    and problem-solving skills with a commitment to writing clean, maintainable code and delivering 
-                    high-quality software solutions.
+                <h2 class="section-title">Summary</h2>
+                <p>
+                    I have 5+ years of experience building web applications with PHP, Laravel, CodeIgniter, Vue.js and MySQL,
+                    mostly for healthcare, education and e-commerce. Much of my work is REST APIs, database
+                    optimization and third-party integrations. I was part of Heartcop, the hospital management system
+                    that won the Digital Bangladesh Award in 2023.
                 </p>
             </section>
 
             <section class="section">
-                <h2 class="section-title">Technical Skills</h2>
-                <ul class="skills-list">
-                    <li><strong>Languages:</strong> PHP, JavaScript, SQL</li>
-                    <li><strong>Frameworks:</strong> Laravel, CodeIgniter, Vue.js</li>
-                    <li><strong>Databases:</strong> MySQL, PostgreSQL</li>
-                    <li><strong>Front-end:</strong> HTML5, CSS3, jQuery, Bootstrap</li>
-                    <li><strong>APIs:</strong> REST API Development & Integration</li>
-                    <li><strong>CMS:</strong> WordPress</li>
-                    <li><strong>Tools:</strong> Git, Postman, VS Code</li>
-                    <li><strong>Other:</strong> SQL Query Optimization, Payment Gateway Integration</li>
-                </ul>
+                <h2 class="section-title">Skills</h2>
+                <dl class="facts">
+                    <div><dt>Languages</dt><dd>PHP, JavaScript, SQL</dd></div>
+                    <div><dt>Frameworks</dt><dd>Laravel, CodeIgniter, Vue.js</dd></div>
+                    <div><dt>Databases</dt><dd>MySQL, PostgreSQL, query optimization</dd></div>
+                    <div><dt>Front end</dt><dd>HTML5, CSS3, jQuery, Bootstrap</dd></div>
+                    <div><dt>Integrations</dt><dd>REST APIs, payment gateways</dd></div>
+                    <div><dt>CMS</dt><dd>WordPress</dd></div>
+                    <div><dt>Tools</dt><dd>Git, Postman, VS Code</dd></div>
+                </dl>
             </section>
 
             <section class="section">
-                <h2 class="section-title">Professional Experience</h2>
-                
-                <article class="experience-item">
-                    <h3 class="job-title">Programmer</h3>
-                    <p class="company">Bdstall.com Limited</p>
-                    <p class="date">September 2025 - Present</p>
-                    <div class="description">
-                        <ul>
-                            <li>Develop and implement new features for enterprise e-commerce platform</li>
-                            <li>Maintain and optimize existing codebase for improved performance</li>
-                            <li>Collaborate with cross-functional teams to deliver scalable solutions</li>
-                        </ul>
-                    </div>
+                <h2 class="section-title">Experience</h2>
+                <article class="entry">
+                    <h3>Programmer</h3>
+                    <p class="aside">September 2025 – Present</p>
+                    <p class="org">Bdstall.com Limited</p>
+                    <ul>
+                        <li>Build new features for the BDStall e-commerce platform</li>
+                        <li>Maintain the existing codebase and improve its performance</li>
+                        <li>Work with other teams to plan and release changes</li>
+                    </ul>
                 </article>
 
-                <article class="experience-item">
-                    <h3 class="job-title">WordPress Plugin Developer</h3>
-                    <p class="company">Ordershield</p>
-                    <p class="date">2024 - 2025</p>
-                    <div class="description">
-                        <ul>
-                            <li>Developed custom WordPress plugins for e-commerce solutions</li>
-                            <li>Implemented security features and order protection mechanisms</li>
-                            <li>Integrated third-party APIs and payment gateways</li>
-                            <li>Provided plugin maintenance and regular updates</li>
-                        </ul>
-                    </div>
+                <article class="entry">
+                    <h3>WordPress Plugin Developer</h3>
+                    <p class="aside">2024 – 2025</p>
+                    <p class="org">Ordershield</p>
+                    <ul>
+                        <li>Developed custom WordPress plugins for online stores</li>
+                        <li>Built the security and order protection features</li>
+                        <li>Integrated third-party APIs and payment gateways</li>
+                        <li>Maintained the plugins and shipped regular updates</li>
+                    </ul>
                 </article>
 
-                <article class="experience-item">
-                    <h3 class="job-title">Software Developer</h3>
-                    <p class="company">Edusystem Company</p>
-                    <p class="date">2022 - 2024</p>
-                    <div class="description">
-                        <ul>
-                            <li>Developed education management software solutions</li>
-                            <li>Built student information systems and learning management platforms</li>
-                            <li>Implemented database design and optimization strategies</li>
-                            <li>Collaborated with educational institutions to customize features</li>
-                        </ul>
-                    </div>
+                <article class="entry">
+                    <h3>Software Developer</h3>
+                    <p class="aside">2022 – 2024</p>
+                    <p class="org">Edusystem Company</p>
+                    <ul>
+                        <li>Developed education management software</li>
+                        <li>Built student information and learning management systems</li>
+                        <li>Designed the databases and tuned them</li>
+                        <li>Worked with schools and colleges to customize features</li>
+                    </ul>
                 </article>
 
-                <article class="experience-item">
-                    <h3 class="job-title">Software Developer</h3>
-                    <p class="company">Applica System</p>
-                    <p class="date">2020 - 2022</p>
-                    <div class="description">
-                        <ul>
-                            <li>Developed enterprise web applications using PHP and Laravel</li>
-                            <li>Designed and implemented RESTful APIs for mobile applications</li>
-                            <li>Performed code reviews and maintained coding standards</li>
-                            <li>Worked on database optimization and query performance tuning</li>
-                        </ul>
-                    </div>
+                <article class="entry">
+                    <h3>Software Developer</h3>
+                    <p class="aside">2020 – 2022</p>
+                    <p class="org">Applica System</p>
+                    <ul>
+                        <li>Developed business web applications in PHP and Laravel</li>
+                        <li>Designed and built REST APIs for mobile apps</li>
+                        <li>Reviewed code and kept the team to its coding standards</li>
+                        <li>Tuned databases and slow queries</li>
+                    </ul>
                 </article>
 
-                <article class="experience-item">
-                    <h3 class="job-title">Full Stack Developer</h3>
-                    <p class="company">Upwork (Freelance)</p>
-                    <p class="date">2023 - 2024</p>
-                    <div class="description">
-                        <ul>
-                            <li>Developed custom web applications for international clients</li>
-                            <li>Integrated payment gateways (Stripe, PayPal) and third-party APIs</li>
-                            <li>Provided ongoing maintenance and feature enhancements</li>
-                            <li>Maintained 100% client satisfaction with timely delivery</li>
-                        </ul>
-                    </div>
+                <article class="entry">
+                    <h3>Full Stack Developer</h3>
+                    <p class="aside">2023 – 2024</p>
+                    <p class="org">Upwork (Freelance)</p>
+                    <ul>
+                        <li>Developed custom web applications for international clients</li>
+                        <li>Integrated Stripe, PayPal and other third-party APIs</li>
+                        <li>Handled maintenance and new features after launch</li>
+                    </ul>
                 </article>
 
-                
-                <article class="experience-item">
-                    <h3 class="job-title">Web Application Developer</h3>
-                    <p class="company">Wake Up ICT</p>
-                    <p class="date">April 2019 - May 2024</p>
-                    <div class="description">
-                        <ul>
-                            <li>Designed and developed multiple web applications using PHP, Laravel, and CodeIgniter</li>
-                            <li>Built and maintained REST APIs for mobile and web applications</li>
-                            <li>Built modern Laravel applications using Inertia.js for SPA-like user experiences</li>
-                            <li>Worked hands-on with Docker containers and VPS server setup for deployment</li>
-                            <li>Implemented CI/CD pipelines via Bitbucket Pipelines for automated testing and releases</li>
-                            <li>Optimized database queries resulting in 40% performance improvement</li>
-                            <li>Collaborated with clients to gather requirements and deliver custom solutions</li>
-                            <li>Managed project timelines and worked effectively in team environment</li>
-                            <li>Developed healthcare management system (Heartcop) serving multiple hospitals</li>
-                        </ul>
-                    </div>
+                <article class="entry">
+                    <h3>Web Application Developer</h3>
+                    <p class="aside">April 2019 – May 2024</p>
+                    <p class="org">Wake Up ICT</p>
+                    <ul>
+                        <li>Built web applications with PHP, Laravel and CodeIgniter, including Laravel apps with Inertia.js</li>
+                        <li>Developed Heartcop, a healthcare management system used by several hospitals</li>
+                        <li>Built and maintained REST APIs for mobile and web applications</li>
+                        <li>Optimized database queries, improving performance by 40%</li>
+                        <li>Set up Docker containers and VPS servers for deployment</li>
+                        <li>Automated testing and releases with Bitbucket Pipelines</li>
+                        <li>Gathered requirements from clients and managed project timelines</li>
+                    </ul>
                 </article>
 
-                <article class="experience-item">
-                    <h3 class="job-title">Web Development Trainer</h3>
-                    <p class="company">Herpower Project</p>
-                    <p class="date">June 2024 - December 2024</p>
-                    <div class="description">
-                        <ul>
-                            <li>Trained 50+ students in web development fundamentals and best practices</li>
-                            <li>Taught HTML, CSS, JavaScript, PHP, and WordPress development</li>
-                            <li>Mentored students on freelancing platforms and client management</li>
-                        </ul>
-                    </div>
+                <article class="entry">
+                    <h3>Web Development Trainer</h3>
+                    <p class="aside">June 2024 – December 2024</p>
+                    <p class="org">Herpower Project</p>
+                    <ul>
+                        <li>Trained more than 50 students in web development</li>
+                        <li>Taught HTML, CSS, JavaScript, PHP and WordPress</li>
+                        <li>Mentored students on freelancing platforms and working with clients</li>
+                    </ul>
                 </article>
             </section>
 
-            <section class="section">
-                <h2 class="section-title">Key Projects</h2>
-                
-                <article class="project-item">
-                    <p class="project-title">Communicator — Live Chat, Voice &amp; Video Call App</p>
-                    <p>Real-time peer-to-peer communication platform featuring instant messaging, voice calls, and video calls built with Node.js, Vue.js, WebRTC and Socket.io. Users connect by sharing a unique ID for seamless browser-based calls.</p>
-                    <p><a href="https://communicator-lwgp.onrender.com/" class="project-link" target="_blank">View Project →</a></p>
+            <section class="section projects">
+                <h2 class="section-title">Projects</h2>
+                <article class="entry">
+                    <h3>Communicator</h3>
+                    <p class="aside"><a href="https://communicator-lwgp.onrender.com/" target="_blank" rel="noopener">communicator-lwgp.onrender.com</a></p>
+                    <p>Browser-based chat, voice and video calls. Users connect by sharing a unique ID. Built with Node.js, Vue.js, WebRTC and Socket.io.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Bus Finder - Dhaka City Transportation App</p>
-                    <p>Real-time bus route finder for Dhaka city providing route information, bus names, fares, and detailed bus information to help commuters navigate the city efficiently.</p>
-                    <p><a href="https://bus-finder.netlify.app/" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>Bus Finder</h3>
+                    <p class="aside"><a href="https://bus-finder.netlify.app/" target="_blank" rel="noopener">bus-finder.netlify.app</a></p>
+                    <p>Bus route finder for Dhaka, with bus names, routes and fares.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">BDStall - E-commerce Platform</p>
-                    <p>Multi-vendor e-commerce system with advanced inventory and order management.</p>
-                    <p><a href="https://bdstall.com" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>BDStall</h3>
+                    <p class="aside"><a href="https://bdstall.com" target="_blank" rel="noopener">bdstall.com</a></p>
+                    <p>Multi-vendor e-commerce platform with inventory and order management.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Heartcop - Healthcare Management System</p>
-                    <p>Comprehensive hospital management platform serving United Hospital, Ibrahim Cardiac, and Evercare Hospital. Winner of Digital Bangladesh Award.</p>
-                    <p><a href="https://heartcop.net" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>Heartcop</h3>
+                    <p class="aside"><a href="https://heartcop.net" target="_blank" rel="noopener">heartcop.net</a></p>
+                    <p>Hospital management system used by United Hospital, Ibrahim Cardiac and Evercare Hospital. Won the Digital Bangladesh Award.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Northking - Photography & Event Management</p>
-                    <p>Event booking and invoice management system for photography businesses.</p>
-                    <p><a href="https://northking.com.bd" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>Northking</h3>
+                    <p class="aside"><a href="https://northking.com.bd" target="_blank" rel="noopener">northking.com.bd</a></p>
+                    <p>Event booking and invoicing for a photography business.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Perfex CRM Modules</p>
-                    <p>Developed custom modules including Inventory Management, MLM SMS, and API integrations.</p>
-                    <p><a href="https://perfexcrm.com" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>Perfex CRM modules</h3>
+                    <p class="aside"><a href="https://perfexcrm.com" target="_blank" rel="noopener">perfexcrm.com</a></p>
+                    <p>Custom modules for Perfex CRM, including inventory management, MLM SMS and API integrations.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Education Management Systems</p>
-                    <p>Developed institute management systems including Cumilla Board Education Management System and BD.Education platform.</p>
-              
-                <p><a href="https://bd.education" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>BD.Education</h3>
+                    <p class="aside"><a href="https://bd.education" target="_blank" rel="noopener">bd.education</a></p>
+                    <p>Institute management system for schools and colleges.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">POS & E-commerce SaaS</p>
-                    <p>Multi-tenant SaaS platform with POS system and accounting features.</p>
-                    <p><a href="https://pos-saas.com" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>Cumilla Board</h3>
+                    <p class="aside"><a href="https://cumillaboard.gov.bd" target="_blank" rel="noopener">cumillaboard.gov.bd</a></p>
+                    <p>Education board management system covering board administration and students.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Vehicle Management System (VMS)</p>
-                    <p>Comprehensive truck fleet management and tracking system.</p>
-                    <p><a href="https://vms.uplinkbd.com/" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>POS &amp; e-commerce SaaS</h3>
+                    <p class="aside"><a href="https://pos-saas.com" target="_blank" rel="noopener">pos-saas.com</a></p>
+                    <p>Multi-tenant POS with accounting.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Tender & Notices</p>
-                    <p>African Tender management system for procurement and bidding processes.</p>
-                    <p><a href="https://tenderandnotice.com/" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>POSsolution</h3>
+                    <p class="aside"><a href="https://possolution.com.bd/" target="_blank" rel="noopener">possolution.com.bd</a></p>
+                    <p>Multi-tenant point of sale and e-commerce SaaS.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Bmart.com</p>
-                    <p>E-commerce platform with integrated accounting and POS management system.</p>
-                    <p><a href="https://www.bmart.com.bd/" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>Vehicle Management System</h3>
+                    <p class="aside"><a href="https://vms.uplinkbd.com/" target="_blank" rel="noopener">vms.uplinkbd.com</a></p>
+                    <p>Truck fleet management and tracking.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Ordershield</p>
-                    <p>Order protection and e-commerce workflow solution with secure checkout handling and automation.</p>
-                    <p><a href="https://ordershield.net/" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>Tender &amp; Notices</h3>
+                    <p class="aside"><a href="https://tenderandnotice.com/" target="_blank" rel="noopener">tenderandnotice.com</a></p>
+                    <p>Tender management for procurement and bidding in Africa.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Shurjoshokti</p>
-                    <p>Web platform project where I contributed to development and backend improvements for production use.</p>
-                    <p><a href="https://shurjoshokti.online/" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>Bmart</h3>
+                    <p class="aside"><a href="https://www.bmart.com.bd/" target="_blank" rel="noopener">bmart.com.bd</a></p>
+                    <p>E-commerce store with built-in accounting and POS.</p>
                 </article>
 
-             
-                <article class="project-item">
-                    <p class="project-title">Cumilla Board</p>
-                    <p>Education Board Management System for board administration and student management.</p>
-                    
-                    <p><a href="https://cumillaboard.gov.bd" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>Ordershield</h3>
+                    <p class="aside"><a href="https://ordershield.net/" target="_blank" rel="noopener">ordershield.net</a></p>
+                    <p>Order protection for online stores, with secure checkout and workflow automation.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Delivery App</p>
-                    <p>Delivery management application currently under development.</p>
+                <article class="entry">
+                    <h3>Shurjoshokti</h3>
+                    <p class="aside"><a href="https://shurjoshokti.online/" target="_blank" rel="noopener">shurjoshokti.online</a></p>
+                    <p>Contributed to development and backend improvements.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Qourtob</p>
-                    <p>Morocco-based freelancing marketplace platform (contributed to development).</p>
-
+                <article class="entry">
+                    <h3>Qourtob</h3>
+                    <p>Freelancing marketplace based in Morocco. Contributed to development.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">POSsolution</p>
-                    <p>Point of Sale and e-commerce SaaS model project with multi-tenant architecture.</p>
-                    <p><a href="https://possolution.com.bd/" class="project-link" target="_blank">View Project →</a></p>
+                <article class="entry">
+                    <h3>Praktonet</h3>
+                    <p>Web scraper that collects and organizes data from school websites.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Praktonet</p>
-                    <p>Web scraping application for collecting and organizing datasets from school websites.</p>
+                <article class="entry">
+                    <h3>Delivery app</h3>
+                    <p>Delivery management application, currently in development.</p>
                 </article>
 
-                <article class="project-item">
-                    <p class="project-title">Backend Modifications</p>
-                    <p>Custom backend modifications for Edutask, Edulearn, Ascender, Shurjoshokti and iGreener platforms.</p>
+                <article class="entry">
+                    <h3>Backend modifications</h3>
+                    <p>Custom backend work for Edutask, Edulearn, Ascender, Shurjoshokti and iGreener.</p>
                 </article>
             </section>
 
             <section class="section">
                 <h2 class="section-title">Education</h2>
-                
-                <article class="education-item">
-                    <p class="degree">M.Sc. in Chemistry</p>
-                    <p class="institution">Government Rajendra College</p>
-                    <p class="date">2021 - 2022</p>
+                <article class="entry">
+                    <h3>M.Sc. in Chemistry</h3>
+                    <p class="aside">2021 – 2022</p>
+                    <p class="org">Government Rajendra College</p>
                 </article>
 
-                <article class="education-item">
-                    <p class="degree">B.Sc. Honours in Chemistry</p>
-                    <p class="institution">Rajbari Government College</p>
-                    <p class="date">2015 - 2019</p>
+                <article class="entry">
+                    <h3>B.Sc. Honours in Chemistry</h3>
+                    <p class="aside">2015 – 2019</p>
+                    <p class="org">Rajbari Government College</p>
                 </article>
             </section>
 
             <section class="section">
-                <h2 class="section-title">Professional Training & Certifications</h2>
-                <div class="certification-item">
-                    <p class="cert-title">Level 3 Certification in Web Design and Development with Freelancing</p>
-                    <p class="cert-provider">Recently Completed | 2026</p>
-                    <p>Advanced certification covering professional web design, full-stack development, and freelancing business strategies including client management, project bidding, and international marketplace best practices.</p>
-                </div>
-                <div class="certification-item">
-                    <p class="cert-title">Advanced Web Development Training</p>
-                    <p class="cert-provider">Wake Up ICT Academy | 2-Year Intensive Program</p>
-                    <p>Comprehensive training in PHP, Laravel, CodeIgniter, MySQL, JavaScript, and modern web development practices.</p>
-                </div>
-                <div class="certification-item">
-                    <p class="cert-title">Full Stack Web Development Bootcamp</p>
-                    <p class="cert-provider">Learning and Earning Project | 52 Days</p>
-                    <p>Focused training on front-end and back-end development, RESTful APIs, and deployment strategies.</p>
-                </div>
-                <div class="certification-item">
-                    <p class="cert-title">Digital Marketing & Web Design Course</p>
-                    <p class="cert-provider">E-learning & Earning | 3 Months</p>
-                    <p>Training in graphic design, UI/UX principles, and digital marketing strategies.</p>
-                </div>
+                <h2 class="section-title">Training and certifications</h2>
+                <article class="entry">
+                    <h3>Level 3 Certification in Web Design and Development with Freelancing</h3>
+                    <p class="aside">2026</p>
+                    <p>Web design, full stack development and freelancing, including client management and project bidding.</p>
+                </article>
+
+                <article class="entry">
+                    <h3>Advanced Web Development Training</h3>
+                    <p class="aside">2 years</p>
+                    <p class="org">Wake Up ICT Academy</p>
+                    <p>PHP, Laravel, CodeIgniter, MySQL and JavaScript.</p>
+                </article>
+
+                <article class="entry">
+                    <h3>Full Stack Web Development Bootcamp</h3>
+                    <p class="aside">52 days</p>
+                    <p class="org">Learning and Earning Project</p>
+                    <p>Front-end and back-end development, REST APIs and deployment.</p>
+                </article>
+
+                <article class="entry">
+                    <h3>Digital Marketing &amp; Web Design Course</h3>
+                    <p class="aside">3 months</p>
+                    <p class="org">E-learning &amp; Earning</p>
+                    <p>Graphic design, UI/UX and digital marketing.</p>
+                </article>
             </section>
 
             <section class="section">
-                <h2 class="section-title">Awards & Recognition</h2>
-                <div class="award-item">
-                    <p class="cert-title">Digital Bangladesh Award (2023)</p>
-                    <p>Recognized by the Government of Bangladesh for developing the Heartcop Healthcare Management System, which digitally transformed hospital operations across multiple premier healthcare institutions.</p>
-                </div>
+                <h2 class="section-title">Award</h2>
+                <article class="entry">
+                    <h3>Digital Bangladesh Award</h3>
+                    <p class="aside">2023</p>
+                    <p>Given by the Government of Bangladesh for the Heartcop healthcare management system.</p>
+                </article>
             </section>
 
             <section class="section">
-                <h2 class="section-title">Professional Competencies</h2>
-                <p><strong>Languages:</strong> Bengali (Native), English (Professional Working Proficiency - CEFR B2), Hindi (Conversational)</p>
-                <p><strong>Technical Expertise:</strong> Full Stack Development, REST API Architecture, Database Design & Optimization, Payment Gateway Integration, Cloud Deployment, Version Control (Git), Agile/Scrum Methodologies</p>
-                <p><strong>Soft Skills:</strong> Problem-Solving, Cross-Functional Team Collaboration, Client Requirements Analysis, Technical Documentation, Code Review & Mentoring, Project Management</p>
-                <p><strong>Work Authorization:</strong> Open to relocation for international opportunities | Valid passport holder</p>
-                <p><strong>Professional Development:</strong> Continuously learning new technologies and best practices | Active contributor to open-source projects | Regular participant in developer communities</p>
+                <h2 class="section-title">Languages and availability</h2>
+                <dl class="facts">
+                    <div><dt>Bengali</dt><dd>Native</dd></div>
+                    <div><dt>English</dt><dd>Professional working proficiency (CEFR B2)</dd></div>
+                    <div><dt>Hindi</dt><dd>Conversational</dd></div>
+                    <div><dt>Relocation</dt><dd>Open to international opportunities, with a valid passport</dd></div>
+                </dl>
             </section>
 
             <section class="section">
                 <h2 class="section-title">References</h2>
-
-                 <article class="reference-item">
-                    <h3>Md Riasath Arif Prodhan</h3>
-                    <p><strong>Senior Software Engineer</strong></p>
-                    <p>Savoy Ice Cream Factory Limited</p>
-                    <p>Email: riasath@outlook.com</p>
-                    <p>Phone: 8801737499550</p>
-                </article>
-                
-                <article class="reference-item">
-                    <h3>Masud Ahmed</h3>
-                    <p><strong>Area Coordinator</strong></p>
-                    <p>Transparency International Bangladesh (TIB)</p>
-                    <p>Email: masud6631@gmail.com</p>
-                    <p>Phone: +880 1712-445053</p>
-                </article>
-
-               
+                <div class="references">
+                    <article>
+                        <h3>Md Riasath Arif Prodhan</h3>
+                        <p>Senior Software Engineer</p>
+                        <p class="org">Savoy Ice Cream Factory Limited</p>
+                        <p><a href="mailto:riasath@outlook.com">riasath@outlook.com</a></p>
+                        <p><a href="tel:+8801737499550">+880 1737-499550</a></p>
+                    </article>
+                    <article>
+                        <h3>Masud Ahmed</h3>
+                        <p>Area Coordinator</p>
+                        <p class="org">Transparency International Bangladesh (TIB)</p>
+                        <p><a href="mailto:masud6631@gmail.com">masud6631@gmail.com</a></p>
+                        <p><a href="tel:+8801712445053">+880 1712-445053</a></p>
+                    </article>
+                </div>
             </section>
         </main>
     </div>
