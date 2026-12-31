@@ -141,9 +141,9 @@
 
         /* Print / PDF: plain single column so résumé parsers read it in order */
         @media print {
-            @page { size: A4; margin: 15mm 16mm; }
+            @page { size: A4; margin: 13mm 15mm; }
             :root { --ink: #000; --muted: #333; --link: #000; }
-            body { background: #fff; padding: 0; font: 10.5pt/1.4 Arial, Helvetica, sans-serif; }
+            body { background: #fff; padding: 0; font: 10pt/1.35 Arial, Helvetica, sans-serif; }
             .container { border: 0; max-width: none; }
             .header, .content { padding: 0; }
             .content { padding-top: 14pt; }
@@ -152,10 +152,13 @@
             .section + .section { margin-top: 15pt; }
             .section-title { font-size: 13pt; margin-bottom: 6pt; break-after: avoid; }
             .section p, .entry li, .facts li { max-width: none; }
-            .entry h3, .references h3 { font-size: 10.5pt; }
+            .entry h3, .references h3 { font-size: 10pt; }
             .entry + .entry { margin-top: 9pt; }
             .projects .entry + .entry { margin-top: 7pt; }
-            .entry { break-inside: avoid; }
+            .entry, .references article { break-inside: avoid; }
+            .facts li { padding: 1pt 0; }
+            .entry ul { margin-top: 3pt; }
+            .entry li { margin-bottom: 1pt; }
             .references { display: block; }
             .references article + article { margin-top: 8pt; }
             a { text-decoration: none; }
