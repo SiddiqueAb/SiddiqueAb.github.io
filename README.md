@@ -15,7 +15,7 @@
 
 ## 🎯 Professional Profile
 
-Senior Full Stack Engineer with **7+ years** of comprehensive experience in architecting, developing, and scaling enterprise-grade web applications. Specialized in building robust backend systems, RESTful API architectures, and modern frontend solutions. Proven track record of delivering mission-critical applications for healthcare, education, and e-commerce sectors, serving **100,000+ users** across multiple platforms.
+Senior Full Stack Engineer with **5+ years** of comprehensive experience in architecting, developing, and scaling enterprise-grade web applications. Specialized in building robust backend systems, RESTful API architectures, and modern frontend solutions. Proven track record of delivering mission-critical applications for healthcare, education, and e-commerce sectors, serving **100,000+ users** across multiple platforms.
 
 **Core Expertise:** Microservices Architecture • API Design • Database Optimization • Cloud Infrastructure • Agile Leadership
 
