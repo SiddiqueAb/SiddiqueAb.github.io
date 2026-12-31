@@ -89,19 +89,12 @@
         .location { color: var(--muted); }
 
         .contact {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 12px 24px;
-            margin-top: 28px;
-            padding: 18px 0;
+            margin-top: 20px;
+            padding: 16px 0;
             border-top: 1px solid var(--line);
             border-bottom: 1px solid var(--line);
-            font-size: 0.9375rem;
         }
-        .contact dt { color: var(--muted); font-size: 0.8125rem; }
-        .contact a { text-decoration: none; }
-        .contact a:hover { text-decoration: underline; }
+        .contact .sep { margin: 0 8px; color: #98a2b1; }
 
         /* Content */
         .content { padding: 36px 48px 48px; }
@@ -116,31 +109,12 @@
 
         .section p { max-width: 70ch; }
 
-        .facts > div {
-            display: grid;
-            grid-template-columns: 150px 1fr;
-            gap: 16px;
-            padding: 7px 0;
-        }
-        .facts dt { color: var(--muted); }
+        .facts { list-style: none; }
+        .facts li { padding: 3px 0; max-width: 78ch; }
+        .note { margin-top: 10px; }
 
-        /* Entry: title on the left, date or link on the right */
-        .entry {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            column-gap: 24px;
-        }
         .entry + .entry { margin-top: 26px; }
-        .entry > * { grid-column: 1 / -1; }
-        .entry > h3 { grid-column: 1; font-size: 1.0625rem; line-height: 1.5; font-weight: 600; }
-        .entry > .aside {
-            grid-column: 2;
-            grid-row: 1;
-            font-size: 0.9375rem;
-            line-height: 1.7;
-            color: var(--muted);
-            font-variant-numeric: tabular-nums;
-        }
+        .entry h3 { font-size: 1.0625rem; line-height: 1.5; font-weight: 600; }
         .org { color: var(--muted); }
         .entry ul { margin: 8px 0 0 20px; }
         .entry li { margin-bottom: 4px; max-width: 68ch; }
@@ -158,22 +132,33 @@
             .content { padding: 28px 20px 40px; }
             .header h1 { font-size: 1.75rem; }
 
-            .contact { display: block; margin-top: 24px; padding: 6px 0; }
-            .contact > div { display: grid; grid-template-columns: 76px 1fr; align-items: center; }
-            .contact dt { font-size: 0.9375rem; }
-            .contact a { display: flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
-
-            .facts > div { grid-template-columns: 1fr; gap: 0; }
-            .entry { grid-template-columns: 1fr; }
-            .entry > .aside { grid-column: 1; grid-row: auto; }
+            .contact { padding: 6px 0; }
+            .contact .sep { display: none; }
+            .contact span { display: block; }
+            .contact a { display: inline-flex; align-items: center; min-height: 44px; }
             .references { grid-template-columns: 1fr; }
         }
 
+        /* Print / PDF: plain single column so résumé parsers read it in order */
         @media print {
-            body { background: #fff; padding: 0; font-size: 11pt; }
+            @page { size: A4; margin: 15mm 16mm; }
+            :root { --ink: #000; --muted: #333; --link: #000; }
+            body { background: #fff; padding: 0; font: 10.5pt/1.4 Arial, Helvetica, sans-serif; }
             .container { border: 0; max-width: none; }
-            .header, .content { padding-left: 0; padding-right: 0; }
+            .header, .content { padding: 0; }
+            .content { padding-top: 14pt; }
+            .header h1 { font-size: 20pt; letter-spacing: 0; }
+            .contact { margin-top: 8pt; padding: 7pt 0; }
+            .section + .section { margin-top: 15pt; }
+            .section-title { font-size: 13pt; margin-bottom: 6pt; break-after: avoid; }
+            .section p, .entry li, .facts li { max-width: none; }
+            .entry h3, .references h3 { font-size: 10.5pt; }
+            .entry + .entry { margin-top: 9pt; }
+            .projects .entry + .entry { margin-top: 7pt; }
             .entry { break-inside: avoid; }
+            .references { display: block; }
+            .references article + article { margin-top: 8pt; }
+            a { text-decoration: none; }
         }
     </style>
 </head>
@@ -181,46 +166,45 @@
     <div class="container">
         <header class="header">
             <h1>MD Abubakar Siddique</h1>
-            <p class="role">Full stack developer working in PHP, Laravel and Vue.js</p>
+            <p class="role">Full Stack Web Developer | PHP, Laravel, Vue.js</p>
             <p class="location">Rampura, Dhaka, Bangladesh</p>
-            <dl class="contact">
-                <div><dt>Email</dt><dd><a href="mailto:absiddiquehc@gmail.com">absiddiquehc@gmail.com</a></dd></div>
-                <div><dt>Phone</dt><dd><a href="tel:+8801780805503">+880 1780-805503</a></dd></div>
-                <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/ab-siddique" target="_blank" rel="noopener">in/ab-siddique</a></dd></div>
-                <div><dt>GitHub</dt><dd><a href="https://github.com/SiddiqueAb" target="_blank" rel="noopener">SiddiqueAb</a></dd></div>
-            </dl>
+            <div class="contact">
+                <p><span>Email: <a href="mailto:absiddiquehc@gmail.com">absiddiquehc@gmail.com</a></span> <span class="sep">|</span> <span>Phone: <a href="tel:+8801780805503">+880 1780-805503</a></span></p>
+                <p><span>LinkedIn: <a href="https://linkedin.com/in/ab-siddique" target="_blank" rel="noopener">linkedin.com/in/ab-siddique</a></span> <span class="sep">|</span> <span>GitHub: <a href="https://github.com/SiddiqueAb" target="_blank" rel="noopener">github.com/SiddiqueAb</a></span></p>
+            </div>
         </header>
 
         <main class="content">
             <section class="section">
-                <h2 class="section-title">Summary</h2>
+                <h2 class="section-title">Professional Summary</h2>
                 <p>
-                    I have 5+ years of experience building web applications with PHP, Laravel, CodeIgniter, Vue.js and MySQL,
-                    mostly for healthcare, education and e-commerce. Much of my work is REST APIs, database
-                    optimization and third-party integrations. I was part of Heartcop, the hospital management system
+                    Full stack web developer with 5+ years of experience building web applications with PHP, Laravel, CodeIgniter, Vue.js and MySQL,
+                    mostly for healthcare, education and e-commerce. Much of my work is REST API development, database
+                    optimization, payment gateways and third-party integrations. I was part of Heartcop, the hospital management system
                     that won the Digital Bangladesh Award in 2023.
                 </p>
             </section>
 
             <section class="section">
-                <h2 class="section-title">Skills</h2>
-                <dl class="facts">
-                    <div><dt>Languages</dt><dd>PHP, JavaScript, SQL</dd></div>
-                    <div><dt>Frameworks</dt><dd>Laravel, CodeIgniter, Vue.js</dd></div>
-                    <div><dt>Databases</dt><dd>MySQL, PostgreSQL, query optimization</dd></div>
-                    <div><dt>Front end</dt><dd>HTML5, CSS3, jQuery, Bootstrap</dd></div>
-                    <div><dt>Integrations</dt><dd>REST APIs, payment gateways</dd></div>
-                    <div><dt>CMS</dt><dd>WordPress</dd></div>
-                    <div><dt>Tools</dt><dd>Git, Postman, VS Code</dd></div>
-                </dl>
+                <h2 class="section-title">Technical Skills</h2>
+                <ul class="facts">
+                    <li><strong>Languages:</strong> PHP, JavaScript, SQL</li>
+                    <li><strong>Frameworks:</strong> Laravel, CodeIgniter, Vue.js, Inertia.js, Node.js, Bootstrap, jQuery</li>
+                    <li><strong>Databases:</strong> MySQL, PostgreSQL, database design, SQL query optimization</li>
+                    <li><strong>Front-end:</strong> HTML5, CSS3</li>
+                    <li><strong>APIs:</strong> REST API development and integration, payment gateway integration (Stripe, PayPal), WebRTC, Socket.io</li>
+                    <li><strong>CMS:</strong> WordPress, WordPress plugin development</li>
+                    <li><strong>DevOps:</strong> Docker, VPS deployment, CI/CD, Bitbucket Pipelines</li>
+                    <li><strong>Tools:</strong> Git, Postman, VS Code</li>
+                    <li><strong>Practices:</strong> Code review, Agile/Scrum</li>
+                </ul>
             </section>
 
             <section class="section">
-                <h2 class="section-title">Experience</h2>
+                <h2 class="section-title">Professional Experience</h2>
                 <article class="entry">
                     <h3>Programmer</h3>
-                    <p class="aside">September 2025 – Present</p>
-                    <p class="org">Bdstall.com Limited</p>
+                    <p class="org">Bdstall.com Limited | September 2025 - Present</p>
                     <ul>
                         <li>Build new features for the BDStall e-commerce platform</li>
                         <li>Maintain the existing codebase and improve its performance</li>
@@ -230,8 +214,7 @@
 
                 <article class="entry">
                     <h3>WordPress Plugin Developer</h3>
-                    <p class="aside">2024 – 2025</p>
-                    <p class="org">Ordershield</p>
+                    <p class="org">Ordershield | 2024 - 2025</p>
                     <ul>
                         <li>Developed custom WordPress plugins for online stores</li>
                         <li>Built the security and order protection features</li>
@@ -241,44 +224,18 @@
                 </article>
 
                 <article class="entry">
-                    <h3>Software Developer</h3>
-                    <p class="aside">2022 – 2024</p>
-                    <p class="org">Edusystem Company</p>
+                    <h3>Web Development Trainer</h3>
+                    <p class="org">Herpower Project | June 2024 - December 2024</p>
                     <ul>
-                        <li>Developed education management software</li>
-                        <li>Built student information and learning management systems</li>
-                        <li>Designed the databases and tuned them</li>
-                        <li>Worked with schools and colleges to customize features</li>
-                    </ul>
-                </article>
-
-                <article class="entry">
-                    <h3>Software Developer</h3>
-                    <p class="aside">2020 – 2022</p>
-                    <p class="org">Applica System</p>
-                    <ul>
-                        <li>Developed business web applications in PHP and Laravel</li>
-                        <li>Designed and built REST APIs for mobile apps</li>
-                        <li>Reviewed code and kept the team to its coding standards</li>
-                        <li>Tuned databases and slow queries</li>
-                    </ul>
-                </article>
-
-                <article class="entry">
-                    <h3>Full Stack Developer</h3>
-                    <p class="aside">2023 – 2024</p>
-                    <p class="org">Upwork (Freelance)</p>
-                    <ul>
-                        <li>Developed custom web applications for international clients</li>
-                        <li>Integrated Stripe, PayPal and other third-party APIs</li>
-                        <li>Handled maintenance and new features after launch</li>
+                        <li>Trained more than 50 students in web development</li>
+                        <li>Taught HTML, CSS, JavaScript, PHP and WordPress</li>
+                        <li>Mentored students on freelancing platforms and working with clients</li>
                     </ul>
                 </article>
 
                 <article class="entry">
                     <h3>Web Application Developer</h3>
-                    <p class="aside">April 2019 – May 2024</p>
-                    <p class="org">Wake Up ICT</p>
+                    <p class="org">Wake Up ICT | April 2019 - May 2024</p>
                     <ul>
                         <li>Built web applications with PHP, Laravel and CodeIgniter, including Laravel apps with Inertia.js</li>
                         <li>Developed Heartcop, a healthcare management system used by several hospitals</li>
@@ -291,13 +248,34 @@
                 </article>
 
                 <article class="entry">
-                    <h3>Web Development Trainer</h3>
-                    <p class="aside">June 2024 – December 2024</p>
-                    <p class="org">Herpower Project</p>
+                    <h3>Full Stack Developer</h3>
+                    <p class="org">Upwork (Freelance) | 2023 - 2024</p>
                     <ul>
-                        <li>Trained more than 50 students in web development</li>
-                        <li>Taught HTML, CSS, JavaScript, PHP and WordPress</li>
-                        <li>Mentored students on freelancing platforms and working with clients</li>
+                        <li>Developed custom web applications for international clients</li>
+                        <li>Integrated Stripe, PayPal and other third-party APIs</li>
+                        <li>Handled maintenance and new features after launch</li>
+                    </ul>
+                </article>
+
+                <article class="entry">
+                    <h3>Software Developer</h3>
+                    <p class="org">Edusystem Company | 2022 - 2024</p>
+                    <ul>
+                        <li>Developed education management software</li>
+                        <li>Built student information and learning management systems</li>
+                        <li>Designed the databases and tuned them</li>
+                        <li>Worked with schools and colleges to customize features</li>
+                    </ul>
+                </article>
+
+                <article class="entry">
+                    <h3>Software Developer</h3>
+                    <p class="org">Applica System | 2020 - 2022</p>
+                    <ul>
+                        <li>Developed business web applications in PHP and Laravel</li>
+                        <li>Designed and built REST APIs for mobile apps</li>
+                        <li>Reviewed code and kept the team to its coding standards</li>
+                        <li>Tuned databases and slow queries</li>
                     </ul>
                 </article>
             </section>
@@ -306,92 +284,92 @@
                 <h2 class="section-title">Projects</h2>
                 <article class="entry">
                     <h3>Communicator</h3>
-                    <p class="aside"><a href="https://communicator-lwgp.onrender.com/" target="_blank" rel="noopener">communicator-lwgp.onrender.com</a></p>
                     <p>Browser-based chat, voice and video calls. Users connect by sharing a unique ID. Built with Node.js, Vue.js, WebRTC and Socket.io.</p>
+                    <p><a href="https://communicator-lwgp.onrender.com/" target="_blank" rel="noopener">communicator-lwgp.onrender.com</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>Bus Finder</h3>
-                    <p class="aside"><a href="https://bus-finder.netlify.app/" target="_blank" rel="noopener">bus-finder.netlify.app</a></p>
                     <p>Bus route finder for Dhaka, with bus names, routes and fares.</p>
+                    <p><a href="https://bus-finder.netlify.app/" target="_blank" rel="noopener">bus-finder.netlify.app</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>BDStall</h3>
-                    <p class="aside"><a href="https://bdstall.com" target="_blank" rel="noopener">bdstall.com</a></p>
                     <p>Multi-vendor e-commerce platform with inventory and order management.</p>
+                    <p><a href="https://bdstall.com" target="_blank" rel="noopener">bdstall.com</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>Heartcop</h3>
-                    <p class="aside"><a href="https://heartcop.net" target="_blank" rel="noopener">heartcop.net</a></p>
                     <p>Hospital management system used by United Hospital, Ibrahim Cardiac and Evercare Hospital. Won the Digital Bangladesh Award.</p>
+                    <p><a href="https://heartcop.net" target="_blank" rel="noopener">heartcop.net</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>Northking</h3>
-                    <p class="aside"><a href="https://northking.com.bd" target="_blank" rel="noopener">northking.com.bd</a></p>
                     <p>Event booking and invoicing for a photography business.</p>
+                    <p><a href="https://northking.com.bd" target="_blank" rel="noopener">northking.com.bd</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>Perfex CRM modules</h3>
-                    <p class="aside"><a href="https://perfexcrm.com" target="_blank" rel="noopener">perfexcrm.com</a></p>
                     <p>Custom modules for Perfex CRM, including inventory management, MLM SMS and API integrations.</p>
+                    <p><a href="https://perfexcrm.com" target="_blank" rel="noopener">perfexcrm.com</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>BD.Education</h3>
-                    <p class="aside"><a href="https://bd.education" target="_blank" rel="noopener">bd.education</a></p>
                     <p>Institute management system for schools and colleges.</p>
+                    <p><a href="https://bd.education" target="_blank" rel="noopener">bd.education</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>Cumilla Board</h3>
-                    <p class="aside"><a href="https://cumillaboard.gov.bd" target="_blank" rel="noopener">cumillaboard.gov.bd</a></p>
                     <p>Education board management system covering board administration and students.</p>
+                    <p><a href="https://cumillaboard.gov.bd" target="_blank" rel="noopener">cumillaboard.gov.bd</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>POS &amp; e-commerce SaaS</h3>
-                    <p class="aside"><a href="https://pos-saas.com" target="_blank" rel="noopener">pos-saas.com</a></p>
                     <p>Multi-tenant POS with accounting.</p>
+                    <p><a href="https://pos-saas.com" target="_blank" rel="noopener">pos-saas.com</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>POSsolution</h3>
-                    <p class="aside"><a href="https://possolution.com.bd/" target="_blank" rel="noopener">possolution.com.bd</a></p>
                     <p>Multi-tenant point of sale and e-commerce SaaS.</p>
+                    <p><a href="https://possolution.com.bd/" target="_blank" rel="noopener">possolution.com.bd</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>Vehicle Management System</h3>
-                    <p class="aside"><a href="https://vms.uplinkbd.com/" target="_blank" rel="noopener">vms.uplinkbd.com</a></p>
                     <p>Truck fleet management and tracking.</p>
+                    <p><a href="https://vms.uplinkbd.com/" target="_blank" rel="noopener">vms.uplinkbd.com</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>Tender &amp; Notices</h3>
-                    <p class="aside"><a href="https://tenderandnotice.com/" target="_blank" rel="noopener">tenderandnotice.com</a></p>
                     <p>Tender management for procurement and bidding in Africa.</p>
+                    <p><a href="https://tenderandnotice.com/" target="_blank" rel="noopener">tenderandnotice.com</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>Bmart</h3>
-                    <p class="aside"><a href="https://www.bmart.com.bd/" target="_blank" rel="noopener">bmart.com.bd</a></p>
                     <p>E-commerce store with built-in accounting and POS.</p>
+                    <p><a href="https://www.bmart.com.bd/" target="_blank" rel="noopener">bmart.com.bd</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>Ordershield</h3>
-                    <p class="aside"><a href="https://ordershield.net/" target="_blank" rel="noopener">ordershield.net</a></p>
                     <p>Order protection for online stores, with secure checkout and workflow automation.</p>
+                    <p><a href="https://ordershield.net/" target="_blank" rel="noopener">ordershield.net</a></p>
                 </article>
 
                 <article class="entry">
                     <h3>Shurjoshokti</h3>
-                    <p class="aside"><a href="https://shurjoshokti.online/" target="_blank" rel="noopener">shurjoshokti.online</a></p>
                     <p>Contributed to development and backend improvements.</p>
+                    <p><a href="https://shurjoshokti.online/" target="_blank" rel="noopener">shurjoshokti.online</a></p>
                 </article>
 
                 <article class="entry">
@@ -419,64 +397,59 @@
                 <h2 class="section-title">Education</h2>
                 <article class="entry">
                     <h3>M.Sc. in Chemistry</h3>
-                    <p class="aside">2021 – 2022</p>
-                    <p class="org">Government Rajendra College</p>
+                    <p class="org">Government Rajendra College | 2021 - 2022</p>
                 </article>
 
                 <article class="entry">
                     <h3>B.Sc. Honours in Chemistry</h3>
-                    <p class="aside">2015 – 2019</p>
-                    <p class="org">Rajbari Government College</p>
+                    <p class="org">Rajbari Government College | 2015 - 2019</p>
                 </article>
             </section>
 
             <section class="section">
-                <h2 class="section-title">Training and certifications</h2>
+                <h2 class="section-title">Certifications and Training</h2>
                 <article class="entry">
                     <h3>Level 3 Certification in Web Design and Development with Freelancing</h3>
-                    <p class="aside">2026</p>
+                    <p class="org">2026</p>
                     <p>Web design, full stack development and freelancing, including client management and project bidding.</p>
                 </article>
 
                 <article class="entry">
                     <h3>Advanced Web Development Training</h3>
-                    <p class="aside">2 years</p>
-                    <p class="org">Wake Up ICT Academy</p>
+                    <p class="org">Wake Up ICT Academy | 2 years</p>
                     <p>PHP, Laravel, CodeIgniter, MySQL and JavaScript.</p>
                 </article>
 
                 <article class="entry">
                     <h3>Full Stack Web Development Bootcamp</h3>
-                    <p class="aside">52 days</p>
-                    <p class="org">Learning and Earning Project</p>
+                    <p class="org">Learning and Earning Project | 52 days</p>
                     <p>Front-end and back-end development, REST APIs and deployment.</p>
                 </article>
 
                 <article class="entry">
                     <h3>Digital Marketing &amp; Web Design Course</h3>
-                    <p class="aside">3 months</p>
-                    <p class="org">E-learning &amp; Earning</p>
+                    <p class="org">E-learning &amp; Earning | 3 months</p>
                     <p>Graphic design, UI/UX and digital marketing.</p>
                 </article>
             </section>
 
             <section class="section">
-                <h2 class="section-title">Award</h2>
+                <h2 class="section-title">Awards</h2>
                 <article class="entry">
                     <h3>Digital Bangladesh Award</h3>
-                    <p class="aside">2023</p>
+                    <p class="org">2023</p>
                     <p>Given by the Government of Bangladesh for the Heartcop healthcare management system.</p>
                 </article>
             </section>
 
             <section class="section">
-                <h2 class="section-title">Languages and availability</h2>
-                <dl class="facts">
-                    <div><dt>Bengali</dt><dd>Native</dd></div>
-                    <div><dt>English</dt><dd>Professional working proficiency (CEFR B2)</dd></div>
-                    <div><dt>Hindi</dt><dd>Conversational</dd></div>
-                    <div><dt>Relocation</dt><dd>Open to international opportunities, with a valid passport</dd></div>
-                </dl>
+                <h2 class="section-title">Languages</h2>
+                <ul class="facts">
+                    <li><strong>Bengali:</strong> Native</li>
+                    <li><strong>English:</strong> Professional working proficiency (CEFR B2)</li>
+                    <li><strong>Hindi:</strong> Conversational</li>
+                </ul>
+                <p class="note">Open to relocation for international opportunities. Valid passport holder.</p>
             </section>
 
             <section class="section">
