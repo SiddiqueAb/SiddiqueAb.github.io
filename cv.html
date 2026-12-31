@@ -256,10 +256,6 @@
                 margin: 0;
             }
 
-            .no-print {
-                display: none !important;
-            }
-
             a {
                 color: #000;
                 text-decoration: none;
@@ -270,44 +266,15 @@
             }
         }
 
-        /* Download Button */
-        .download-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: #2c3e50;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 600;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            z-index: 1000;
-        }
-
-        .download-btn:hover {
-            background: #34495e;
-        }
-
         @media screen and (max-width: 768px) {
             .cv-container {
                 margin: 10px;
                 padding: 0.3in;
             }
-            
-            .download-btn {
-                position: static;
-                width: 100%;
-                margin-bottom: 10px;
-            }
         }
     </style>
 </head>
 <body>
-    <button class="download-btn no-print" onclick="window.print()"> Download PDF</button>
-
     <div class="cv-container">
         <!-- Header -->
         <div class="cv-header">
